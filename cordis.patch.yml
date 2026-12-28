@@ -1,0 +1,6 @@
+# dsh-my-email bundle patch. The host plugin owns the API routes, mail sync,
+# AI actions and agent tools; the client plugin registers the left-sidebar
+# entry and the central workbench.
+- insert:
+    - id: my-email
+      name: 'dsh-my-email'

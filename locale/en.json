@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "My Email",
+    "description": "Manage personal mailboxes from the sidebar: multi-account IMAP/SMTP sync, AI summaries and reply detection, source-cited action items, AI-assisted drafting, natural-language search and reversible organization. Message bodies and attachments stay local by default; AI features use the model configured in DSH and send only the necessary mail content when invoked."
+  }
+}
