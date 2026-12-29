@@ -3,10 +3,10 @@ import { Icon } from './icons.jsx'
 import { HostSidebarToggle, Spinner } from './ui.jsx'
 
 const PREVIEW_THREADS = [
-  { sender: '林知夏', subject: 'Q3 预算修订：周五前确认', snippet: '预算表里市场费用需要再压缩 8%，附件是修订版…', time: '09:41', color: '#a85f52', tag: '需回复', tone: 'action', unread: true },
-  { sender: '周予安', subject: '关于合同条款的两点疑问', snippet: '第 4.2 条的付款节点和我们的排期有些冲突，想听听你的意见。', time: '09:18', color: '#55799c', tag: '待回复', tone: 'action', unread: true },
-  { sender: 'GitHub', subject: '[dsh] Build failed on main', snippet: 'Run #4821 failed in the test stage. View logs on GitHub.', time: '昨天', color: '#4d8069', tag: '通知', tone: 'info', unread: false },
-  { sender: '豆瓣电影', subject: '你标记的《沙丘 2》本周末重映', snippet: '周六下午还有少量余票，购票入口已更新。', time: '昨天', color: '#9a6a34', tag: '订阅', tone: 'info', unread: false },
+  { sender: '林知夏', subject: 'Q3 预算修订：周五前确认', snippet: '预算表里市场费用需要再压缩 8%，附件是修订版…', time: '09:41', color: '#cc4037', tag: '需回复', tone: 'action', unread: true },
+  { sender: '周予安', subject: '关于合同条款的两点疑问', snippet: '第 4.2 条的付款节点和我们的排期有些冲突，想听听你的意见。', time: '09:18', color: '#0a76aa', tag: '待回复', tone: 'action', unread: true },
+  { sender: 'GitHub', subject: '[dsh] Build failed on main', snippet: 'Run #4821 failed in the test stage. View logs on GitHub.', time: '昨天', color: '#0b7f5e', tag: '通知', tone: 'info', unread: false },
+  { sender: '豆瓣电影', subject: '你标记的《沙丘 2》本周末重映', snippet: '周六下午还有少量余票，购票入口已更新。', time: '昨天', color: '#b45f06', tag: '订阅', tone: 'info', unread: false },
 ]
 
 export default function Onboarding({

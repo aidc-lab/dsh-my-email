@@ -3,7 +3,7 @@ import { Icon, MailLogo } from './icons.jsx'
 import { Avatar, HostSidebarToggle, Spinner, useOutsideClick } from './ui.jsx'
 import { accountTitle, cx, formatRelative, shortProviderLabel, themeColor } from './utils.js'
 
-const LABEL_COLORS = ['#3f6f96', '#4d8069', '#9a6a34', '#a85f52', '#756399', '#55799c', '#9b5f75']
+const LABEL_COLORS = ['#1d5ff5', '#0b7f5e', '#b45f06', '#cc4037', '#6d4ae0', '#0a76aa', '#c13d80']
 
 function CountBadge({ count, active = false }) {
   if (!count || count <= 0) return null
@@ -244,7 +244,7 @@ export default function Sidebar({
                   aria-current={active ? 'page' : undefined}
                   title={label.name}
                 >
-                  <span className="me-label-dot" style={{ background: themeColor(label.color) || '#3f6f96' }} />
+                  <span className="me-label-dot" style={{ background: themeColor(label.color) || '#1d5ff5' }} />
                   <span className="me-nav-label">{label.name}</span>
                 </button>
               )

@@ -1,236 +1,246 @@
-# 我的邮件 · dsh-my-email
+**English** | [简体中文](README.zh-CN.md)
 
-> 把个人邮箱变成 DeepSeek Harness 里的一个 AI 收件箱：完整、克制的邮件客户端，加上看得见依据的 AI 整理与起草。  
-> 目标宿主：DSH `0.4.0-rc.1` 及以上 · 插件名：`dsh-my-email` · 版本：`0.1.0`
+# My Email · dsh-my-email
 
-![收件箱](docs/screenshots/inbox.png)
+> Turn your personal mailbox into an AI inbox inside DeepSeek Harness: a complete, restrained email client plus AI triage and drafting with visible evidence.  
+> Target host: DSH `0.4.0-rc.1` and above · Plugin name: `dsh-my-email` · Version: `0.1.0`
 
-## 它是什么
+![Inbox](docs/screenshots/inbox.png)
 
-**我的邮件** 是安装在 DSH 左侧栏里的个人邮件工作台。点击「我的邮件」图标即可进入；邮件自己的导航、AI 判断和写作都收在工作台内部，不挤占 DSH 的会话列表。当 DSH 宿主侧栏收起时，邮件侧栏「我的邮件」品牌左侧会出现一个无文字的侧栏图标：点击即可重新展开宿主侧栏；宿主侧栏可见时它自动隐藏，不与 DSH 自己的按钮重复。
+## What it is
 
-它首先是一个认真的邮件客户端：
+**My Email** (`我的邮件`) is a personal email workspace installed in the DSH left sidebar. Click the “我的邮件” icon to enter; the email app's own navigation, AI judgments, and writing all stay inside the workspace without crowding DSH's conversation list. When the DSH host sidebar is collapsed, an icon-only sidebar toggle appears to the left of the “我的邮件” brand in the email sidebar: click it to expand the host sidebar again. It hides automatically when the host sidebar is visible, so it never duplicates DSH's own button.
 
-- 多邮箱账户：QQ 邮箱、163、126、Gmail、Outlook、iCloud、腾讯企业邮与自定义 IMAP/SMTP。
-- 会话聚合、收件箱、已发送、草稿、归档、已删除、星标、标签、未读与回复状态。
-- 本地 SQLite 存储与全文搜索；断网也能读已同步的邮件。
-- 写邮件、回复、全部回复、转发；草稿自动保存；发送前明确确认。
-- 可逆操作与快速撤销：归档、删除、标星、已读、标签与「今日聚焦」整理都有撤销入口。
+The in-app interface is currently Chinese-only; Chinese labels are shown alongside English translations where useful.
 
-然后才是 AI：
+It is, first and foremost, a serious email client:
 
-- **AI 摘要**：每封会话先给一句话结论，再逐条列出重点；每条引用都能点回原文核对。
-- **智能视图**：`今日聚焦`、`待我回复`，以及「需处理 / 仅通知 / 可稍后 / 未确定」标签。
-- **待办与回复建议**：提取行动项、截止时间（必须能在原文中找到依据）与回复状态；低置信度时宁可不判断。
-- **AI 起草**：在回复、全部回复、转发和新建邮件里结合会话上下文起草；你始终可以改写或重生成，AI 不会直接发送。
-- **自然语言搜索**：例如「上周还没有回复的财务邮件」，由模型转成结构化筛选；没有模型时自动回退到本地搜索。
-- **DSH Agent 协作**：在对话里直接让 DSH 搜索、阅读、总结、起草或整理邮件，使用同一套业务逻辑和同一份本地数据。
+- Multiple mailbox accounts: QQ Mail, 163, 126, Gmail, Outlook, iCloud, Tencent Enterprise Mail, and custom IMAP/SMTP.
+- Thread grouping, inbox, sent, drafts, archive, trash, starred, labels, unread and reply states.
+- Local SQLite storage and full-text search; read synced mail even when offline.
+- Compose, reply, reply all, and forward; auto-saved drafts; explicit confirmation before sending.
+- Reversible actions and quick undo: archive, delete, star, read/unread, labels, and “Today's Focus” triage all have an undo entry.
 
-如果还没有配置 DSH 模型，邮件仍可正常阅读、搜索、手动整理与写草稿；AI 入口会诚实提示不可用，不会假装生成了内容。
+And then there is AI:
 
-## 界面预览
+- **AI summaries**: each thread leads with a one-sentence conclusion, followed by key points; every quote links back to the original message for verification.
+- **Smart views**: `Today's Focus` (`今日聚焦`), `Waiting for My Reply` (`待我回复`), and the labels “Needs Action / FYI / Can Wait / Undecided” (`需处理 / 仅通知 / 可稍后 / 未确定`).
+- **To-dos and reply suggestions**: extract action items, deadlines (which must be grounded in the original text), and reply state; when confidence is low, it prefers not to judge at all.
+- **AI drafting**: draft replies, reply-alls, forwards, and new messages with thread context. Clicking “Let AI write my reply” (`让 AI 帮我写回复`) first opens a reply draft prefilled with recipients and subject plus the AI panel; it does **not** generate anything automatically. The model is only called after you confirm the intent and tone and click “Generate draft” (`生成草稿`). You can always edit or regenerate, and AI never sends directly.
+- **Natural-language search**: for example, “finance emails from last week that I haven't replied to yet” is translated by the model into structured filters; without a model it falls back to local search automatically.
+- **DSH Agent collaboration**: ask DSH in conversation to search, read, summarize, draft, or organize email, using the same business logic and the same local data.
 
-| 首次使用 | 阅读与 AI 摘要 |
+If no DSH model is configured, email remains fully usable for reading, search, manual triage, and writing drafts; AI entry points honestly report unavailability instead of pretending to generate content.
+
+## Screenshots
+
+| First launch | Reading and AI summary |
 | --- | --- |
-| ![首次使用](docs/screenshots/onboarding.png) | ![阅读与 AI 摘要](docs/screenshots/reader.png) |
+| ![First launch](docs/screenshots/onboarding.png) | ![Reading and AI summary](docs/screenshots/reader.png) |
 
-| 写邮件与 AI 起草 | 设置 |
+| Compose and AI drafting | Settings |
 | --- | --- |
-| ![写邮件](docs/screenshots/compose-ai.png) | ![设置](docs/screenshots/settings.png) |
+| ![Compose and AI drafting](docs/screenshots/compose-ai.png) | ![Settings](docs/screenshots/settings.png) |
 
-| 宿主侧栏收起时的恢复入口 | 收件箱（宿主侧栏展开） |
+| Natural-language search | AI summary · expanded full analysis |
 | --- | --- |
-| ![宿主侧栏收起时的恢复入口](docs/screenshots/sidebar-collapsed.png) | ![收件箱](docs/screenshots/inbox.png) |
+| ![Natural-language search](docs/screenshots/search.png) | ![AI summary · expanded full analysis](docs/screenshots/reader-expanded.png) |
 
-| 深色模式 · 收件箱 | 深色模式 · 阅读与 AI 摘要 |
+| Sidebar restore entry when the host sidebar is collapsed | Inbox (host sidebar expanded) |
 | --- | --- |
-| ![深色模式收件箱](docs/screenshots/inbox-dark.png) | ![深色模式阅读与 AI 摘要](docs/screenshots/reader-dark.png) |
+| ![Sidebar restore entry when the host sidebar is collapsed](docs/screenshots/sidebar-collapsed.png) | ![Inbox](docs/screenshots/inbox.png) |
 
-> 截图来自本地界面验证环境中的演示邮箱，时间、邮件与 AI 结果均为演示数据。
+| Dark mode · Inbox | Dark mode · Reading and AI summary |
+| --- | --- |
+| ![Dark mode inbox](docs/screenshots/inbox-dark.png) | ![Dark mode reading and AI summary](docs/screenshots/reader-dark.png) |
 
-新版界面采用「白瓷 + 雾蓝点缀」的视觉：以纯白画布和白色阅读面为主，侧栏与列表只用极浅灰白区分层次；主按钮、搜索与导航高亮使用克制的雾蓝主色，AI 卡只在边角与标识处带一点淡蓝与暖杏，暖杏同时用于订阅标记与高亮，保持干净通透但不抢走邮件内容的注意力；左侧是可快速切换的智能视图、文件夹与标签；中间是安静的邮件列表，每封邮件以白色圆角卡片、1px 细描边和 6px 间距清晰分隔，未读行仅带极淡的雾蓝轻染；右侧把 AI 摘要放在正文之前。AI 卡默认只显示一句话结论、下一步与要点摘要，点开「展开完整分析」再查看带原文依据的两栏详情，避免长摘要挤走邮件本身；复选框和行内快捷操作只在悬停或进入批量模式时出现；首次使用页、写邮件与设置弹窗共享同一套排版、圆角和焦点样式。窄屏会收起为单页切换，深色模式采用中性炭黑底色与浅雾蓝主色，「减少动态效果」偏好也都有对应适配。
+> Screenshots come from the demo mailbox in the local UI verification environment; times, messages, and AI results are all demo data.
 
-## 快速开始
+The redesigned interface uses the “Spark Clear Sky” (`Spark 晴空`) visual direction: a very light sky-blue canvas under pure white cards, with the sidebar, message list, and top bar separated by pale blue-white and translucent glass layers. The only action color is electric cobalt blue; primary buttons, search, and unread dots carry a restrained sky-blue glow, while the AI summary card and AI badge add a touch of warm apricot to a blue-white gradient, making the page bright, light, and focused. On the left, smart views, folders, and labels are quick to switch between; in the middle is a calm message list, where each message is a 16px-radius white card with a 1px pale-blue border and 8px gaps, and unread rows carry only a faint blue tint; on the right, the AI summary sits before the message body. By default the AI card shows only a one-sentence conclusion, next steps, and key-point briefs; click “Expand full analysis” (`展开完整分析`) to see two-column details grounded in source quotes, so long summaries do not push the email itself out of view. Checkboxes and inline quick actions appear only on hover or in bulk mode; onboarding, compose, and settings dialogs share the same large radii, sans-serif display weights, and focus styles. Narrow screens collapse into single-page switching, dark mode switches to a deep-space blue base with light sky-blue accents, and `prefers-reduced-motion` is respected.
 
-### 环境要求
+## Quick start
 
-- DeepSeek Harness `0.4.0-rc.1` 或更高版本。
-- Node.js `22.5+`（使用内置 `node:sqlite`）；DSH 自带的 Node 运行时已满足。`npm test` 会自动优先使用 `DSH_NODE_EXECUTABLE`，避免系统旧版 Node 不支持 `node:sqlite`。
-- 无需原生编译，也无需单独的邮件服务器或插件自己的云端。
+### Requirements
 
-### 安装与启用
+- DeepSeek Harness `0.4.0-rc.1` or later.
+- Node.js `22.5+` (uses the built-in `node:sqlite`); DSH's bundled Node runtime already satisfies this. `npm test` automatically prefers `DSH_NODE_EXECUTABLE`, avoiding an older system Node that lacks `node:sqlite`.
+- No native compilation, no separate mail server, and no plugin-owned cloud.
 
-在本机开发目录中：
+### Install and enable
+
+From the local development directory:
 
 ```bash
 cd /Users/4paradigm/Documents/idsh/dsh-my-email
 npm install
-npm run build        # 生成 client.js
-npm run check        # Host 语法检查 + 重新构建客户端
-npm test             # 正式测试套件
+npm run build        # generate client.js
+npm run check        # Host syntax checks + client rebuild
+npm test             # formal test suite
 ```
 
-然后通过 DSH 的插件管理安装本地目录 `/Users/4paradigm/Documents/idsh/dsh-my-email` 并启用。**本机的 `desktop` profile 已经以链接方式安装并启用**，侧栏入口、主面板和 Agent 工具均已在运行中的 DSH 注册；修改源码后重新 `npm run build`，刷新 DSH 页面即可加载新客户端。
+Then install the local directory `/Users/4paradigm/Documents/idsh/dsh-my-email` through DSH's plugin manager and enable it. **On this machine, the `desktop` profile is already installed and enabled via a link**, and the sidebar entry, main panel, and Agent tools are registered in the running DSH. After changing source files, run `npm run build` again and refresh the DSH page to load the new client.
 
-> `dsh-my-email` 的 Host 部分直接以 ESM 运行，客户端源码是 React JSX，仅由 `esbuild` 打包为 `client.js`，无需其它构建链。`client.js` 是生成物，修改 `src/` 后请重新构建。
+> The Host part of `dsh-my-email` runs directly as ESM; the client source is React JSX bundled into `client.js` by `esbuild`, with no other build chain. `client.js` is generated output — rebuild it after editing `src/`.
 
-### 第一次打开
+### First launch
 
-1. 在 DSH 左侧栏点击「我的邮件」。
-2. 在全新数据下会先看到引导页：想先体验，点「先体验演示邮箱」——所有操作都在本机演示数据上进行，**不会连接网络、不会发送邮件**。若当前数据里已有演示账户，点开会直接进入收件箱。
-3. 想接入真实邮箱，点右上角账户菜单 →「添加邮箱账户」（或删除演示账户后回到引导页），选择服务商并填写邮箱地址与**授权码/应用专用密码**（不是网页登录密码），按向导完成验证与首次同步。
-4. AI 功能默认关闭自动整理。需要时到左下角「设置 → AI 与隐私」选择「跟随 DSH 当前默认模型」或指定模型；首次配置前，DSH 里需要已经有一个可用的模型服务商。
+1. Click “我的邮件” (My Email) in the DSH left sidebar.
+2. With completely fresh data, you first see onboarding: to try it out, click “先体验演示邮箱” (Try the demo mailbox) — everything runs on local demo data, **does not connect to the network, and does not send email**. If the data already contains a demo account, opening the app goes straight to the inbox.
+3. To connect a real mailbox, click the account menu in the top-right → “添加邮箱账户” (Add email account) (or delete the demo account and return to onboarding), choose a provider, and enter the email address and an **authorization code / app-specific password** (not your web login password), then follow the wizard through verification and the first sync.
+4. AI auto-triage is off by default. When needed, go to “设置 → AI 与隐私” (Settings → AI & Privacy) in the lower-left and choose “跟随 DSH 当前默认模型” (Follow DSH's current default model) or a specific model; before configuring this for the first time, DSH needs an available model provider.
 
-## 使用说明
+## Usage
 
-### 邮箱账户
+### Mailbox accounts
 
-- 支持同时连接多个邮箱；左上角可在账户间切换，或进入「添加邮箱账户」管理。
-- 内置服务商预设会填入 IMAP/SMTP 服务器与端口：QQ、163、126、Gmail、Outlook、iCloud、腾讯企业邮；其它服务商可选「自定义」。
-- **QQ / 163 / 126 / 企业邮**：先在网页版开启 IMAP/SMTP 并生成授权码。  
-  **Gmail**：通常需要开启两步验证并使用应用专用密码。  
-  **Outlook / Microsoft 365**：部分账户要求 OAuth，目前仅支持应用密码或允许基础认证的账户，连接失败时请检查账户安全策略。  
-  **iCloud**：使用 Apple ID 的 App 专用密码。
-- 授权码只写入 DSH 的凭证库，不进入 SQLite、日志、导出数据或前端页面；界面只显示是否已保存。
-- 同步默认拉取收件箱和已发送中最近 90 天的邮件（可在设置里调整同步窗口与自动同步间隔）。每个文件夹单次最多拉取 150 封，单封原始邮件上限 25 MB，单个附件上限 15 MB。
-- 首次同步和后续增量同步会在界面显示进度与结果；远端删改超过本地同步范围时只做 best-effort 同步。
+- Multiple mailboxes can be connected at once; switch accounts from the top-left, or manage them through “添加邮箱账户” (Add email account).
+- Built-in provider presets fill in IMAP/SMTP servers and ports: QQ, 163, 126, Gmail, Outlook, iCloud, Tencent Enterprise Mail; choose “自定义” (Custom) for other providers.
+- **QQ / 163 / 126 / Enterprise Mail**: enable IMAP/SMTP in the web settings first and generate an authorization code.  
+  **Gmail**: usually requires two-step verification and an app-specific password.  
+  **Outlook / Microsoft 365**: some accounts require OAuth; currently only app-password or basic-auth-capable accounts are supported. Check the account's security policy if connection fails.  
+  **iCloud**: use an app-specific password for your Apple ID.
+- Authorization codes are written only to DSH's credential store and never enter SQLite, logs, exported data, or the frontend; the UI only shows whether one has been saved.
+- Sync pulls the latest 90 days of Inbox and Sent by default (the sync window and auto-sync interval can be adjusted in Settings). Each folder pulls at most 150 messages per sync; raw messages are capped at 25 MB each, and individual attachments at 15 MB.
+- The first sync and subsequent incremental syncs show progress and results in the UI; when remote deletions or changes fall outside the local sync window, sync is best-effort only.
 
-### 视图与整理
+### Views and triage
 
-- **恢复 DSH 侧栏**：用 DSH 左上角按钮收起侧栏后，邮件侧栏「我的邮件」logo 左侧会出现一个无文字的侧栏图标；点击即可重新展开宿主侧栏。宿主侧栏处于展开状态时，这个图标自动隐藏，因此不会与 DSH 左上角的自带按钮重复。首次引导、加载中与出错状态下也可用同一入口恢复。窄屏抽屉内的品牌行同样遵循这一规则。也可以使用宿主快捷键（桌面端 `⌘B` / `Ctrl+B`；网页端视平台为 `⌘⌥B` / `Ctrl+Alt+B`）。点击仍由 DSH 的布局服务执行；插件只读取宿主布局根元素上的 `data-sidebar-collapsed` 属性判断显隐，不改写宿主 DOM。
-- **今日聚焦**：优先呈现 AI 或你手动标记为「需处理 / 可稍后」的会话，以及需要回复的邮件。
-- **待我回复**：AI 判断需要你回复、且未被手动覆盖的会话；可在阅读区用「需要回复」手动覆盖。
-- **标签**：可创建标签、选择颜色并给邮件打标签；AI 分析结果可被你的手动判断覆盖，覆盖会作为后续分析的用户意图参考。
-- **整理操作**：归档、删除（进已删除，不做永久删除）、标星、标记已读/未读、加标签、设置聚焦状态。桌面端和窄屏都支持；批量操作最多 20 个会话。
-- **15 秒撤销**：界面上的整理操作完成后，提示条中提供「撤销」；撤销批次在本地保留 24 小时，可在侧栏「最近操作」或通过 Agent 的 `mail_undo` 找回（前提是服务端状态仍然可逆）。
+- **Restore the DSH sidebar**: after collapsing the sidebar with DSH's top-left button, an icon-only sidebar toggle appears to the left of the “我的邮件” logo in the email sidebar; click it to expand the host sidebar again. It hides automatically while the host sidebar is expanded, so it never duplicates DSH's own top-left button. The same entry works during onboarding, loading, and error states. The brand row in the narrow-screen drawer follows the same rule. Host shortcuts also work (desktop `⌘B` / `Ctrl+B`; web `⌘⌥B` / `Ctrl+Alt+B` depending on platform). Clicking is still handled by DSH's layout service; the plugin only reads the `data-sidebar-collapsed` attribute on the host layout root to decide visibility and does not modify host DOM.
+- **Today's Focus**: prioritizes conversations marked by AI or by you as “Needs Action / Can Wait”, plus messages that need a reply.
+- **Waiting for My Reply**: conversations AI judged to need your reply, not manually overridden; you can override this in the reader with “Needs Reply”.
+- **Labels**: create labels, choose colors, and tag messages; AI results can be overridden by your manual judgment, and overrides serve as user-intent input for later analysis.
+- **Triage actions**: archive, delete (moves to Trash, never permanent), star, mark read/unread, add labels, and set focus state. Supported on desktop and narrow screens; bulk actions cover at most 20 conversations.
+- **15-second undo**: after a triage action completes, the toast offers “Undo”; undo batches are kept locally for 24 hours and can be recovered from “最近操作” (Recent activity) in the sidebar or via the Agent's `mail_undo` (provided the server state is still reversible).
 
-### AI 与隐私
+### AI and privacy
 
-- 开启「自动整理新邮件」后，收件箱中的新会话会在本地或同步流程中进入分析队列；已有会话也可以在阅读区点击「立即分析」。
-- 摘要、分类、待办、回复判断和引用会一起保存；重新分析会刷新当前结果并保留分析时间与提示词版本，手动修正会保留修正记录，不会无声抹掉你的判断。
-- 默认「关闭自动整理」时不调用模型，仅做本地基础判断（如批量订阅识别、已知的本地验证码/登录通知规则）。
-- 只有选中会话中需要分析的文本会发送给你选择的模型服务商；插件自己没有服务器，也不会上传邮件到别处。
-- 模型输出按严格 JSON 解析并做结构校验；引用必须能在原文中定位。置信度低于阈值、无法定位截止时间依据、或你最后一条是回复时，不会给出虚假的「需要回复」或截止时间。
-- 自动分析会跳过演示账户；演示账户的 AI 结果也是本地演示数据。
-- AI 生成草稿后，草稿区会标明「AI 起草」；发送仍由你在写邮件窗口点击发送并确认。
+- With “自动整理新邮件” (Auto-triage new mail) enabled, new inbox conversations enter the analysis queue locally or during sync; existing conversations can also be analyzed from the reader by clicking “立即分析” (Analyze now).
+- Summaries, categories, to-dos, reply judgments, and quotes are saved together; re-analysis refreshes the current result while preserving the analysis time and prompt version, and manual corrections keep a correction record instead of silently overwriting your judgment.
+- With auto-triage off (the default), no model is called; only local heuristics run (such as bulk subscription detection and known local verification-code/login-notification rules).
+- Only text from the selected conversation that needs analysis is sent to your chosen model provider; the plugin has no server of its own and does not upload email anywhere else.
+- Model output is parsed as strict JSON and structurally validated; quotes must be locatable in the source. When confidence is below threshold, a deadline cannot be grounded, or your last message was a reply, it will not fabricate a “Needs Reply” or deadline.
+- Auto-analysis skips demo accounts; AI results for demo accounts are also local demo data.
+- Reply and Reply All prefill recipients (Reply All also fills CC), and Forward adds the subject prefix; clicking “Let AI write my reply” opens the same prefilled draft with the AI panel expanded, and drafting only starts after you click “Generate draft” or “Generate and insert into body”.
+- After AI generates a draft, the draft area marks it “AI 起草” (AI-drafted); sending is still done by you clicking Send in the compose window and confirming.
 
-### 在 DSH 对话里使用
+### In DSH conversations
 
-Agent 使用的不是另一套数据，而是与界面共享的 `MailService`、SQLite 和凭证库。可以直接说：
+The Agent does not use a separate dataset; it shares the same `MailService`, SQLite database, and credential store as the UI. You can simply say:
 
-- 「帮我看看今天有什么邮件需要处理。」
-- 「找出上周王敏发来的关于预算的邮件，总结一下分歧点。」
-- 「基于这封邮件起草一封回复，但先不要发送。」
-- 「把 GitHub 订阅邮件都标为已读，然后告诉我改了什么。」
+- “Check today's emails and tell me what needs attention.”
+- “Find the emails Wang Min sent last week about the budget, and summarize the points of disagreement.”
+- “Draft a reply based on this email, but don't send it yet.”
+- “Mark all GitHub subscription emails as read, then tell me what changed.”
 
-| 工具 | 作用 | 是否改变邮箱 |
+| Tool | Purpose | Changes mailbox? |
 | --- | --- | --- |
-| `mail_search` | 跨账户搜索或列会话，可按未读、发件人、时间、视图、标签筛选 | 否 |
-| `mail_read_thread` | 读取一个会话的正文、参与者、附件元数据与 AI 结果；**不会**标记已读 | 否 |
-| `mail_focus` | 返回今日聚焦、等待回复的会话、摘要与待办 | 否 |
-| `mail_draft` | 创建、更新或让 AI 生成回复/转发/新邮件草稿；**永不发送** | 只改本地草稿 |
-| `mail_organize` | 归档、取消归档、删除、恢复、星标、已读、标签、聚焦状态等可逆操作 | 是；每次调用都要用户批准，最多 20 个会话 |
-| `mail_undo` | 撤销最近一次整理批次，或按 batchId 撤销 24 小时内的批次 | 是；恢复本地与 best-effort 服务端状态 |
+| `mail_search` | Search or list conversations across accounts; filter by unread, sender, time, view, or label | No |
+| `mail_read_thread` | Read a conversation's body, participants, attachment metadata, and AI results; **does not** mark it read | No |
+| `mail_focus` | Return Today's Focus, conversations awaiting your reply, summaries, and to-dos | No |
+| `mail_draft` | Create, update, or AI-generate reply/forward/new-message drafts; **never sends** | Local drafts only |
+| `mail_organize` | Reversible actions such as archive, unarchive, delete, restore, star, read state, labels, and focus state | Yes; every call requires user approval, up to 20 conversations |
+| `mail_undo` | Undo the most recent triage batch, or a batch within 24 hours by batchId | Yes; restores local state and best-effort server state |
 
-安全边界：
+Safety boundaries:
 
-- `mail_draft` 不发送邮件；Agent 没有发送工具。发送只能在「我的邮件」界面中由你确认完成。
-- `mail_organize` 在执行前触发 DSH 审批，审批被拒绝或取消则不执行；没有审批能力的环境会拒绝执行。
-- 没有永久删除操作，`trash` 只进入已删除；`mail_organize` 与界面操作共享同一撤销批次。
-- 演示账户禁止发送、禁止真实 IMAP/SMTP 网络访问；所有演示整理与草稿都留在本机演示数据中。
-- 真实账户发送时先经 SMTP 投递，成功后才写入本地已发件箱并尝试追加到服务端「已发送」；投递失败会明确报错并保留草稿，追加服务端失败会保留本地已发送并给出警告。
+- `mail_draft` never sends email; the Agent has no send tool. Sending can only be completed by you with confirmation in the My Email UI.
+- `mail_organize` triggers DSH approval before execution; if approval is denied or cancelled, nothing runs. Environments without approval capability refuse to execute.
+- There is no permanent delete; `trash` only moves to Trash; `mail_organize` and UI actions share the same undo batch.
+- Demo accounts cannot send or access real IMAP/SMTP networks; all demo triage and drafts stay in local demo data.
+- For real accounts, sending first delivers via SMTP, and only then writes to the local Sent folder and attempts to append to the server's “Sent”; delivery failure reports an explicit error and keeps the draft, while a failed server append keeps the local Sent copy and returns a warning.
 
-## 架构
+## Architecture
 
 ```
-┌──────────────── DSH Host 进程 ────────────────┐
-│  index.js  apply(ctx)                         │
-│    ├─ MailService ── SQLite (mail.db, FTS5)   │
-│    │    ├─ IMAP sync (imapflow)               │
-│    │    ├─ SMTP send (nodemailer)             │
-│    │    ├─ AI (ctx.llm, JSON 校验 + 规则回退) │
-│    │    └─ 撤销 / 标签 / 设置 / 演示数据      │
-│    ├─ HTTP prefix  /dsh-my-email/api/*        │
-│    ├─ 6 个 Agent 工具 + 审批钩子              │
-│    └─ DSH credentials 凭证库                  │
-├───────────────────────────────────────────────┤
-│  client.js (React, esbuild)                   │
-│    ├─ sidebar.panellist → 「我的邮件」入口     │
-│    └─ main key=dsh-my-email → 三栏工作台      │
-└───────────────────────────────────────────────┘
+┌──────────────── DSH Host process ──────────────┐
+│  index.js  apply(ctx)                          │
+│    ├─ MailService ── SQLite (mail.db, FTS5)    │
+│    │    ├─ IMAP sync (imapflow)                │
+│    │    ├─ SMTP send (nodemailer)              │
+│    │    ├─ AI (ctx.llm, JSON validation+rules) │
+│    │    └─ undo / labels / settings / demo     │
+│    ├─ HTTP prefix  /dsh-my-email/api/*         │
+│    ├─ 6 Agent tools + approval hooks           │
+│    └─ DSH credentials store                    │
+├────────────────────────────────────────────────┤
+│  client.js (React, esbuild)                    │
+│    ├─ sidebar.panellist → “My Email” entry     │
+│    └─ main key=dsh-my-email → 3-pane workspace │
+└────────────────────────────────────────────────┘
 ```
 
-### 目录
+### Layout
 
-| 路径 | 说明 |
+| Path | Description |
 | --- | --- |
-| `index.js` | Host 插件入口：注册生命周期、HTTP 路由、Agent 工具与审批 |
-| `lib/service.js` | 业务服务：账户、同步、阅读、AI 队列、整理与撤销、发送、设置 |
-| `lib/store.js` | SQLite 模式与查询；FTS5 trigram 索引，中文短词自动回退 LIKE |
-| `lib/imap.js` | IMAP 连接校验、folder 解析、增量同步与远端状态操作 |
-| `lib/smtp.js` | RFC 822 组包、SMTP 发送、已发送追加 |
-| `lib/ai.js` | 模型选择、流式文本收集、摘要/分类/草稿/搜索提示词与严格校验 |
-| `lib/demo.js` | 8 个演示会话与演示草稿，固定 ID，可重复初始化 |
-| `lib/http.js` | `/dsh-my-email/api` 下的 JSON API，统一错误信封 `{ok:false, code, message}` |
-| `lib/tools.js` | 6 个 Agent 工具、输出格式与 `mail_organize` 审批前钩子 |
-| `lib/util.js` | 纯函数：HTML 清洗、正文提取、URL 安全、日期与哈希 |
-| `src/` | React 客户端源码（`App.jsx`、`Sidebar.jsx`、`ThreadList.jsx`、`Reader.jsx`、`ComposeModal.jsx` 等） |
-| `src/styles.css` | 全部界面样式；在插件作用域内使用「白瓷 + 雾蓝点缀」视觉系统，并提供深色与窄屏适配 |
-| `client.js` | `npm run build` 生成的 DSH 客户端模块；不要手改 |
-| `test/core.test.js` | 9 项核心测试：存储、撤销、草稿、标签、搜索、设置、HTTP API、AI 校验 |
-| `DESIGN.md` | 产品与技术设计基线（含实现说明与已知差异） |
-| `docs/screenshots/` | 界面验证截图 |
+| `index.js` | Host plugin entry: registers lifecycle, HTTP routes, Agent tools, and approval |
+| `lib/service.js` | Business service: accounts, sync, reading, AI queue, triage and undo, sending, settings |
+| `lib/store.js` | SQLite schema and queries; FTS5 trigram index with automatic LIKE fallback for short Chinese terms |
+| `lib/imap.js` | IMAP connection validation, folder parsing, incremental sync, and remote state actions |
+| `lib/smtp.js` | RFC 822 assembly, SMTP delivery, Sent-folder append |
+| `lib/ai.js` | Model selection, streaming text collection, prompts for summary/triage/draft/search, and strict validation |
+| `lib/demo.js` | 8 demo conversations and a demo draft with stable IDs, repeatable initialization |
+| `lib/http.js` | JSON API under `/dsh-my-email/api`, unified error envelope `{ok:false, code, message}` |
+| `lib/tools.js` | 6 Agent tools, output formatting, and the pre-approval hook for `mail_organize` |
+| `lib/util.js` | Pure helpers: HTML sanitization, body extraction, URL safety, dates, and hashing |
+| `src/` | React client source (`App.jsx`, `Sidebar.jsx`, `ThreadList.jsx`, `Reader.jsx`, `ComposeModal.jsx`, etc.) |
+| `src/styles.css` | All UI styles; uses the “Spark Clear Sky” visual system scoped to the plugin, with dark-mode and narrow-screen adaptations |
+| `client.js` | DSH client module generated by `npm run build`; do not edit by hand |
+| `test/core.test.js` | 9 core tests: storage, undo, drafts, labels, search, settings, HTTP API, AI validation |
+| `DESIGN.md` | Product and technical design baseline (in Chinese; includes implementation notes and known differences from the baseline) |
+| `README.zh-CN.md` | Chinese version of this README |
+| `docs/screenshots/` | UI verification screenshots |
 
-### 数据与配置
+### Data and configuration
 
-- 数据库默认位于 `$DSH_HOME/data/dsh-my-email/mail.db`（本机即 `~/.dsh/data/dsh-my-email/mail.db`）；可用插件配置 `dataDir` 覆盖。
-- SQLite 中保存账户的非敏感配置、文件夹映射、会话/邮件正文与附件元数据、AI 结果与修正、草稿、撤销批次、设置与调用统计。
-- 邮箱授权码存在 DSH 凭证库（`dsh-my-email` 作用域下按账户引用），不写进数据库。
-- 客户端通过同源 `/dsh-my-email/api` 访问 Host；路由由宿主鉴权，不对外暴露端口。
-- 为保持 DSH 宿主统一主题，客户端不注入全局样式，所有选择器限定在 `.me-app` / `.me-*` 作用域内。
+- The database lives at `$DSH_HOME/data/dsh-my-email/mail.db` by default (on this machine, `~/.dsh/data/dsh-my-email/mail.db`); override it with the plugin config `dataDir`.
+- SQLite stores non-sensitive account configuration, folder mappings, thread/message bodies and attachment metadata, AI results and corrections, drafts, undo batches, settings, and call statistics.
+- Mailbox authorization codes live in the DSH credential store (referenced per account under the `dsh-my-email` scope) and are never written to the database.
+- The client talks to the Host through the same-origin `/dsh-my-email/api`; routes are protected by host authentication and no port is exposed externally.
+- To preserve the DSH host's unified theme, the client injects no global styles; every selector is scoped under `.me-app` / `.me-*`.
 
-### 插件接口
+### Plugin interface
 
-- 侧栏入口：`sidebar.panellist` slot，id/order `30`；主面板：`main` keyed slot，key `dsh-my-email`。
-- 侧栏恢复入口由客户端 `ctx.layout.toggleSidebar()` 驱动：客户端 `inject = ['slots', 'layout']`，manifest 的 `dsh.client.inject` 同步声明 `@deepseek-ai/dsh-client-ui-layout`。因为该布局服务未暴露侧栏可见状态，插件只读地观察宿主布局根元素上的 `data-sidebar-collapsed` 属性来决定何时显示入口（入口位于「我的邮件」品牌左侧，仅宿主侧栏隐藏时出现）；不修改宿主 DOM，也不把宿主侧栏状态写进项目数据。
-- Host `inject = ['webServer', 'tools', 'credentials']`；若凭证服务不可用，真实账户连接会被拒绝并给出明确错误，不会降级明文保存。
-- 界面文案目前为中文（含 `locale/` 下的插件展示元数据）；左侧栏入口名称是「我的邮件」。
+- Sidebar entry: `sidebar.panellist` slot, id/order `30`; main panel: `main` keyed slot, key `dsh-my-email`.
+- The sidebar restore entry is driven by the client's `ctx.layout.toggleSidebar()`: client `inject = ['slots', 'layout']`, and the manifest's `dsh.client.inject` declares `@deepseek-ai/dsh-client-ui-layout`. Because the layout service does not expose sidebar visibility, the plugin only reads the `data-sidebar-collapsed` attribute on the host layout root to decide when to show the entry (left of the “我的邮件” brand, visible only when the host sidebar is collapsed); it does not modify host DOM or store host sidebar state in project data.
+- Host `inject = ['webServer', 'tools', 'credentials']`; if the credentials service is unavailable, real account connections are rejected with a clear error instead of falling back to plaintext storage.
+- The in-app UI is currently Chinese-only (including the plugin display metadata under `locale/`); the sidebar entry is named “我的邮件”.
 
-## 开发与验证
+## Development and verification
 
 ```bash
-npm run build      # 重新生成 client.js
-npm run check      # Host 语法检查 + 构建
-npm test           # 使用 DSH 自带 Node 运行时执行测试
+npm run build      # rebuild client.js
+npm run check      # Host syntax checks + build
+npm test           # run tests using DSH's bundled Node runtime
 ```
 
-本版本已完成的验证：
+Verification completed for this release:
 
-- `npm test`：**9 项通过 / 0 失败**，覆盖演示数据、未读/已读、归档/标星与撤销、标签、草稿幂等与发送前校验、设置校验、搜索本地回退、HTTP API 错误信封、AI 输出校验辅助函数。
-- `npm run check`：通过；客户端重新构建成功。
-- 在运行中的 DSH `0.4.0-rc.1` 上，通过宿主检查确认：
-  - `sidebar.panellist` 注册了 `{ id: "dsh-my-email", order: 30, active: true }`；
-  - `main` 注册了 key `dsh-my-email`，`active: true`；
-  - 6 个 `mail_*` 工具均已出现在宿主工具列表中。
-- 独立界面验证环境（真实 React 客户端 + Host HTTP API + 演示邮箱）验证了：首次引导、收件箱、阅读与 AI 摘要折叠/展开、写邮件与 AI 起草面板、设置、账户管理、添加账户表单、搜索、批量选择、归档与撤销，以及 390×844 移动端单页布局和深色主题；宿主侧栏收起时，「我的邮件」品牌左侧显示无文字恢复图标，宿主侧栏可见时无重复按钮，点击恢复图标会触发宿主切换回调后自动隐藏，模拟再次收起后图标重新出现；首次引导（1440px 桌面与 390px 窄屏）、980px 窄桌面收件箱及 390px 移动抽屉均已检查。桌面 1440×900 的最终截图（亮色 6 张 + 深色 2 张）保存在 `docs/screenshots/`。
-- 配色核验：亮色主色 `#356f9b` 对白色 5.39:1，悬停主色 `#2a5c84` 对白字 7.09:1，正文 `#1e2933` 对白色 14.79:1，次文字 `#52606d` 对白色 6.46:1，弱文字 `#647281` 对侧栏 `#fbfcfd` 为 4.79:1，暖杏 `#9a642c` 对白色 4.96:1；深色主色 `#8db8d9` 对底 `#121416` 为 8.78:1，按钮文字 `#12202c` 对 `#8db8d9` 为 7.87:1，弱文字 `#8b96a1` 对底 6.13:1；7 个标签色与 6 个账户色配白字对比度为 4.56–5.35:1。桌面 1440×900 与移动端 390×844 均无横向溢出。
-- 尚未在本机对真实邮箱服务商与真实模型做端到端联调（本机当前未配置可用模型与真实邮箱授权码）。IMAP/SMTP 与模型调用链路已实现并有本地测试覆盖，但首次连接真实账户时仍建议先用测试邮箱或从最小同步范围开始，并留意界面返回的连接诊断。
+- `npm test`: **9 passed / 0 failed**, covering demo data, unread/read, archive/star and undo, draft idempotency and pre-send validation, settings validation, local search fallback, HTTP API error envelope, and AI output validation helpers.
+- `npm run check`: passed; the client rebuild succeeded.
+- On the running DSH `0.4.0-rc.1`, host checks confirmed:
+  - `sidebar.panellist` registered `{ id: "dsh-my-email", order: 30, active: true }`;
+  - `main` registered key `dsh-my-email`, `active: true`;
+  - all 6 `mail_*` tools appear in the host tool list.
+- The standalone UI verification environment (real React client + Host HTTP API + demo mailbox) verified: onboarding, inbox, reading with AI summary collapse/expand, compose and AI drafting panel, settings, account management, add-account form, search, bulk selection, archive and undo, plus the 390×844 mobile single-page layout and dark mode. When the host sidebar is collapsed, an icon-only restore button appears left of the “我的邮件” brand; when the host sidebar is visible there is no duplicate button; clicking the restore icon triggers the host toggle callback and then hides the icon, and the icon reappears after collapsing the sidebar again. Onboarding (1440px desktop and 390px narrow), the 980px narrow-desktop inbox, and the 390px mobile drawer were all checked. After the 2026-12-29 full “Spark Clear Sky” reskin, onboarding, light/dark inbox, light/dark reading and AI summary, expanded full analysis, reply AI drafting panel, settings, search, draft list, label popover, 980px narrow desktop, and 390×844 mobile were re-walked; disabled buttons, draft-row labels, and list/reader theming consistency were checked. Final 1440×900 desktop screenshots (8 light + 2 dark) are saved in `docs/screenshots/`.
+- Color verification (Spark Clear Sky): light primary `#205eff` on white 5.11:1; hover primary `#174fe0` with white text 6.50:1; body `#101e3c` on white 16.50:1; secondary `#46587a` on white 7.15:1; muted `#5b6c8c` on sidebar `#fbfdff` 5.19:1 and on canvas `#f2f7ff` 4.92:1; warm apricot `#b45309` on white 5.02:1; error/success/info on white 4.82–5.02:1; dark primary `#7fb6ff` on base `#0b1324` 8.86:1; button text `#06152e` on `#7fb6ff` 8.69:1 and on action color `#4d91ff` 5.90:1; muted `#93a5c4` on base 7.43:1 and on panel `#121c31` 6.81:1; 7 label colors and 6 account colors with white text 4.58–5.67:1. No horizontal overflow at desktop 1440×900, 980×800, or mobile 390×844.
+- Real mailbox providers and real models have not yet been tested end-to-end on this machine (no usable model or real mailbox authorization code is configured here). IMAP/SMTP and model call chains are implemented and covered by local tests, but for the first real-account connection it is still recommended to start with a test mailbox or the smallest sync window and watch the connection diagnostics returned by the UI.
 
-### 已知边界
+### Known limitations
 
-- **无 OAuth 流程**：Gmail / Outlook 等只用应用专用密码或基础认证；仅支持 OAuth 的账户当前无法连接。
-- **无推送**：依靠打开页面时的同步、可配置的定时同步与手动刷新；不是 IMAP IDLE 实时推送。
-- **仅中文界面**：当前版本没有英文 UI；如果 DSH 使用英文，邮件工作台仍显示中文文案。
-- **同步范围**：默认仅同步收件箱与已发送；归档/已删除/草稿在本地可整理；远端文件夹的批量整理以服务商支持为准。
-- **附件**：可查看元数据、下载与内联图片；暂不支持在线预览大型附件或对附件做 AI 理解。
-- **规则与自动化**：除 AI 整理与手动标签外，暂无用户自定义过滤规则、收件规则或自动回复。
-- **搜索**：中文 1–2 字关键词由 LIKE 回退；跨文件夹搜索覆盖本地已同步数据。
-- **发送后不可撤回**：发送后只能再次发信说明；可逆的是收件箱整理与本地状态。
-- **AI 用量**：设置页显示今日调用次数、失败次数与待分析数量，用于观察成本，不替代 DSH 自身的计费统计。
+- **No OAuth flow**: Gmail / Outlook and others use app-specific passwords or basic auth only; OAuth-only accounts cannot connect yet.
+- **No push**: sync runs when the page opens, on a configurable interval, and on manual refresh; this is not IMAP IDLE real-time push.
+- **Chinese-only UI**: there is no English UI in the current release; if DSH is set to English, the mail workspace still shows Chinese copy.
+- **Sync scope**: only Inbox and Sent are synced by default; Archive/Trash/Drafts are manageable locally; bulk operations on remote folders depend on provider support.
+- **Attachments**: metadata, download, and inline images are supported; inline preview of large attachments and AI understanding of attachments are not yet supported.
+- **Rules and automation**: beyond AI triage and manual labels, there are no user-defined filters, inbox rules, or auto-replies yet.
+- **Search**: 1–2 character Chinese keywords fall back to LIKE; cross-folder search covers locally synced data.
+- **No recall after sending**: once sent, you can only send a follow-up; what is reversible is inbox triage and local state.
+- **AI usage**: Settings shows today's call count, failure count, and pending-analysis count to observe cost; this does not replace DSH's own billing statistics.
 
-## 设计文档
+## Design documentation
 
-完整的产品判断、信息架构、交互流程、AI 输出契约与安全边界见 [DESIGN.md](DESIGN.md)。实现相较设计基线的主要差异已写在文档开头的「实现说明」中。
+See [DESIGN.md](DESIGN.md) for the full product rationale, information architecture, interaction flows, AI output contract, and safety boundaries (the document is currently written in Chinese). The main differences between the implementation and the design baseline are summarized under “实现说明” (Implementation notes) at the top of that document; the current scope and verification record are captured in this README and its [Chinese version](README.zh-CN.md).
 
 ## License
 

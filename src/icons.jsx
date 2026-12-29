@@ -77,16 +77,16 @@ export function MailLogo({ size = 34 }) {
     <svg width={size} height={size} viewBox="0 0 40 40" fill="none" aria-hidden="true">
       <defs>
         <linearGradient id={gradientId} x1="5" y1="3" x2="35" y2="38" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#7FAED0" />
-          <stop offset="0.55" stopColor="#4B81A9" />
-          <stop offset="1" stopColor="#2C5A7D" />
+          <stop stopColor="#6CB8FF" />
+          <stop offset="0.55" stopColor="#205EFF" />
+          <stop offset="1" stopColor="#1546CC" />
         </linearGradient>
       </defs>
       <rect x="1.5" y="1.5" width="37" height="37" rx="11.5" fill={`url(#${gradientId})`} />
-      <rect x="2" y="2" width="36" height="36" rx="11" stroke="rgba(255, 255, 255, 0.24)" strokeWidth="1" />
+      <rect x="2" y="2" width="36" height="36" rx="11" stroke="rgba(255, 255, 255, 0.3)" strokeWidth="1" />
       <rect x="8.5" y="12" width="23" height="16.5" rx="4" stroke="#FFFFFF" strokeWidth="1.9" />
       <path d="m9.5 14.5 10.5 8 10.5-8" stroke="#FFFFFF" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="m29 6.6.9 2.2 2.2.9-2.2.9-.9 2.2-.9-2.2-2.2-.9 2.2-.9Z" fill="#F3D3AE" />
+      <path d="m29 6.6.9 2.2 2.2.9-2.2.9-.9 2.2-.9-2.2-2.2-.9 2.2-.9Z" fill="#FFE1A6" />
     </svg>
   )
 }

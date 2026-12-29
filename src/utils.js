@@ -310,44 +310,52 @@ export function initialsFromEmail(email) {
 }
 
 const LEGACY_THEME_COLORS = {
+  // previous powder-blue palette (v0.2)
+  '#3f6f96': '#1d5ff5',
+  '#4d8069': '#0b7f5e',
+  '#9a6a34': '#b45f06',
+  '#a85f52': '#cc4037',
+  '#756399': '#6d4ae0',
+  '#55799c': '#0a76aa',
+  '#9b5f75': '#c13d80',
   // v0.1 slate palette
-  '#58738d': '#3f6f96',
-  '#9a7447': '#9a6a34',
-  '#4f7b6a': '#4d8069',
-  '#776a8e': '#756399',
-  '#9c5f5d': '#a85f52',
-  '#557b85': '#55799c',
-  '#667583': '#9b5f75',
-  '#a36f66': '#a85f52',
-  '#4f8079': '#4d8069',
-  '#a1814e': '#9a6a34',
-  '#7e6e98': '#756399',
-  '#567f9c': '#55799c',
+  '#58738d': '#1d5ff5',
+  '#9a7447': '#b45f06',
+  '#4f7b6a': '#0b7f5e',
+  '#776a8e': '#6d4ae0',
+  '#9c5f5d': '#cc4037',
+  '#557b85': '#0a76aa',
+  '#667583': '#c13d80',
+  '#a36f66': '#cc4037',
+  '#4f8079': '#0b7f5e',
+  '#a1814e': '#b45f06',
+  '#7e6e98': '#6d4ae0',
+  '#567f9c': '#0a76aa',
   // previous sea-glass palette
-  '#33757f': '#3f6f96',
-  '#4b7b64': '#4d8069',
-  '#9a6a38': '#9a6a34',
-  '#a65e51': '#a85f52',
-  '#6f6290': '#756399',
-  '#467594': '#55799c',
-  '#9b5a6c': '#9b5f75',
-  '#a86252': '#a85f52',
-  '#467f69': '#4d8069',
-  '#8f6a38': '#9a6a34',
-  '#716a97': '#756399',
-  '#437695': '#55799c',
-  '#357981': '#3f6f96',
+  '#33757f': '#1d5ff5',
+  '#4b7b64': '#0b7f5e',
+  '#9a6a38': '#b45f06',
+  '#a65e51': '#cc4037',
+  '#6f6290': '#6d4ae0',
+  '#467594': '#0a76aa',
+  '#9b5a6c': '#c13d80',
+  '#a86252': '#cc4037',
+  '#467f69': '#0b7f5e',
+  '#8f6a38': '#b45f06',
+  '#716a97': '#6d4ae0',
+  '#437695': '#0a76aa',
+  '#357981': '#1d5ff5',
 }
 
 // Accounts and labels saved under earlier palettes keep their stored color;
-// map those legacy tones to the current restrained palette at render time.
+// map those legacy tones to the current Spark palette at render time.
 export function themeColor(color) {
   if (!color) return color
   return LEGACY_THEME_COLORS[String(color).toLowerCase()] || color
 }
 
 export function colorFromString(text) {
-  const palette = ['#3f6f96', '#4d8069', '#9a6a34', '#a85f52', '#756399', '#55799c', '#9b5f75']
+  const palette = ['#1d5ff5', '#0b7f5e', '#b45f06', '#cc4037', '#6d4ae0', '#0a76aa', '#c13d80']
   let hash = 0
   for (const ch of String(text || '')) hash = (hash * 31 + ch.codePointAt(0)) >>> 0
   return palette[hash % palette.length]

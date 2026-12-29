@@ -41,6 +41,12 @@ function intentPresets(kind) {
   return ['确认收到，并同意对方的安排', '礼貌婉拒，并说明原因', '询问更多细节，以便我进一步确认', '感谢对方，并说明下一步计划']
 }
 
+function defaultIntentFor(kind) {
+  if (kind === 'forward') return '请对方查收，并简要说明转发这封邮件的原因。'
+  if (kind === 'new') return '写一封简洁、得体的邮件，清楚表达来意。'
+  return '回复这封邮件，回应对方的请求并明确下一步。'
+}
+
 function composeTitle(kind) {
   if (kind === 'reply') return '回复邮件'
   if (kind === 'reply_all') return '回复全部'
@@ -62,7 +68,6 @@ export default function ComposeModal({
   const kind = compose?.kind || initial?.kind || 'new'
   const initialFields = useMemo(() => fieldsFromDraft(initial), [initial])
   const initialSnapshot = serializeFields(initialFields)
-  const initialHasBody = Boolean(initialFields.bodyText.trim())
 
   const [toText, setToText] = useState(initialFields.toText)
   const [ccText, setCcText] = useState(initialFields.ccText)
@@ -79,8 +84,8 @@ export default function ComposeModal({
   const [lastSavedAt, setLastSavedAt] = useState(null)
   const [error, setError] = useState('')
   const [attachmentAsk, setAttachmentAsk] = useState(false)
-  const [aiOpen, setAiOpen] = useState(false)
-  const [intent, setIntent] = useState('')
+  const [aiOpen, setAiOpen] = useState(Boolean(compose?.aiPanel))
+  const [intent, setIntent] = useState(() => (compose?.aiPanel ? defaultIntentFor(kind) : ''))
   const [instruction, setInstruction] = useState('')
   const [tone, setTone] = useState('professional')
   const [overwriteAsk, setOverwriteAsk] = useState(false)
@@ -92,7 +97,6 @@ export default function ComposeModal({
   const createdByUsRef = useRef(Boolean(initial && compose?.reused === false))
   const saveChainRef = useRef(Promise.resolve())
   const pendingSavesRef = useRef(0)
-  const autoStartedRef = useRef(false)
   const closingRef = useRef(false)
 
   const fields = { toText, ccText, bccText, subject, bodyText }
@@ -163,26 +167,6 @@ export default function ComposeModal({
     return () => window.clearTimeout(timer)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [snapshot, isDirty, sending, generating])
-
-  useEffect(() => {
-    if (autoStartedRef.current) return undefined
-    autoStartedRef.current = true
-    if (!compose?.autoGenerate) return undefined
-    setAiOpen(true)
-    const defaultIntent = kind === 'forward'
-      ? '请对方查收，并简要说明转发这封邮件的原因。'
-      : kind === 'new'
-        ? '写一封简洁、得体的邮件，清楚表达来意。'
-        : '回复这封邮件，回应对方的请求并明确下一步。'
-    setIntent(defaultIntent)
-    // 已有正文的复用草稿不自动覆盖，交给用户决定追加还是替换。
-    if (!ai?.available || initialHasBody) return undefined
-    const timer = window.setTimeout(() => {
-      generateDraftNow('replace', defaultIntent, 'professional')
-    }, 120)
-    return () => window.clearTimeout(timer)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
 
   async function generateDraftNow(modeArg = 'replace', intentArg = null, toneArg = null) {
     if (generating || sending || !account) return
@@ -455,7 +439,6 @@ export default function ComposeModal({
           <div className="me-compose-from" title="发件账户在账户切换器中选择">
             <span className="me-compose-from-label">发件人</span>
             <span className="me-compose-from-account">
-              <span className="me-compose-from-avatar">{String(account?.senderName || account?.name || account?.email || '我').slice(0, 1)}</span>
               <span>{account?.senderName || account?.name || '我'} <span className="me-compose-from-email">&lt;{account?.email || ''}&gt;</span></span>
             </span>
           </div>

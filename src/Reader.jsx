@@ -20,11 +20,11 @@ import {
   themeColor,
 } from './utils.js'
 
-const LABEL_COLORS = ['#3f6f96', '#4d8069', '#9a6a34', '#a85f52', '#756399', '#55799c', '#9b5f75']
+const LABEL_COLORS = ['#1d5ff5', '#0b7f5e', '#b45f06', '#cc4037', '#6d4ae0', '#0a76aa', '#c13d80']
 
 function hexToRgba(hex, alpha = 0.12) {
   const match = /^#?([0-9a-f]{6})$/i.exec(String(hex || ''))
-  if (!match) return `rgba(63, 111, 150, ${alpha})`
+  if (!match) return `rgba(29, 95, 245, ${alpha})`
   const value = parseInt(match[1], 16)
   return `rgba(${(value >> 16) & 255}, ${(value >> 8) & 255}, ${value & 255}, ${alpha})`
 }
@@ -36,7 +36,7 @@ function BucketBadge({ value, small = false }) {
 }
 
 function LabelChip({ label, onRemove, busy = false, size = 'md' }) {
-  const color = themeColor(label.color) || '#3f6f96'
+  const color = themeColor(label.color) || '#1d5ff5'
   return (
     <span
       className={cx('me-label-chip', size === 'sm' && 'is-small')}
@@ -991,7 +991,7 @@ export default function Reader({
             <button type="button" className="me-btn" onClick={() => onCompose?.('forward', thread)} title="转发">
               <Icon name="send" size={15} /> <span>转发</span>
             </button>
-            <button type="button" className="me-btn me-btn-quiet me-reply-ai" onClick={() => onCompose?.('reply', thread, { aiDraft: true })} title="让 AI 根据这封邮件起草回复，你可以先修改再发送">
+            <button type="button" className="me-btn me-btn-quiet me-reply-ai" onClick={() => onCompose?.('reply', thread, { aiPanel: true })} title="打开 AI 起草面板，填写意图后再生成回复">
               <Icon name="sparkles" size={15} /> <span>让 AI 帮我写回复</span>
             </button>
           </div>

@@ -1549,41 +1549,37 @@ export default function App({ onToggleHostSidebar }) {
   // ---------------------------------------------------------------- compose
 
   async function handleCompose(kind = 'new', thread = null, options = {}) {
+    const openAi = Boolean(options?.aiPanel)
     if (kind === 'new') {
       const openId = ++composeKeyRef.current
-      setComposeSafe({ openId, kind: 'new', draft: null, thread: null, autoGenerate: false })
+      setComposeSafe({ openId, kind: 'new', draft: null, thread: null, aiPanel: openAi })
       return
     }
     const accountId = accountIdRef.current
     if (!accountId || !thread?.id) return
-    if (options?.aiDraft && !aiRef.current?.available) {
-      showToast('还没有可用的 AI 模型。请先到「设置 → AI 与隐私」选择模型，再让 AI 帮你起草回复。', 'warn')
-      setSettingsOpenSafe(true)
-      return
-    }
     let result = null
-    if (!options?.aiDraft) {
+    try {
       // ComposeModal initialises its fields only when it mounts, so the draft
       // for reply/reply-all/forward must be ready before the modal opens.
-      try {
-        result = await api.composeThread(thread.id, kind)
-      } catch (error) {
-        if (accountIdRef.current === accountId) {
-          showToast(`打开草稿失败：${error?.message || '请稍后重试。'}`, 'error')
-        }
-        return
+      // The AI entry opens this same prefilled draft and waits for the user
+      // to confirm generation in the AI panel.
+      result = await api.composeThread(thread.id, kind)
+    } catch (error) {
+      if (accountIdRef.current === accountId) {
+        showToast(`打开草稿失败：${error?.message || '请稍后重试。'}`, 'error')
       }
-      if (accountIdRef.current !== accountId) return
+      return
     }
+    if (accountIdRef.current !== accountId) return
     const openId = ++composeKeyRef.current
     setComposeSafe({
       openId,
       kind,
       draft: result?.draft || null,
       thread: result?.thread || thread,
-      autoGenerate: Boolean(options?.aiDraft),
+      aiPanel: openAi,
+      reused: Boolean(result?.reused),
     })
-    if (options?.aiDraft) return
     if (result?.reused) showToast('已打开这封邮件未发送的草稿。', 'info')
   }
 
@@ -1635,7 +1631,7 @@ export default function App({ onToggleHostSidebar }) {
   function handleOpenDraftFromList(draft) {
     if (!draft) return
     const openId = ++composeKeyRef.current
-    setComposeSafe({ openId, kind: draft.kind || 'new', draft, thread: null, autoGenerate: false })
+    setComposeSafe({ openId, kind: draft.kind || 'new', draft, thread: null, aiPanel: false })
   }
 
   async function handleDeleteDraft(draft) {
